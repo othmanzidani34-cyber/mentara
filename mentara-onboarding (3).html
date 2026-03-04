@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mentara – Your Personal Branding Co-Pilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#0ABFBC; --td:#089A97; --tl:#EAF8F8; --tm:#C2EEEE;
+  --navy:#0D1B2A; --n2:#1E3348; --n3:#2C4A66;
+  --text:#1A2B3C; --muted:#6B7A8D; --border:#E0E7F0;
+  --bg:#F2F6FB; --white:#fff;
+  --purple:#8B5CF6; --pl:#F3F0FF;
+  --orange:#F97316; --ol:#FFF3EC;
+  --green:#10B981; --gl:#ECFDF5;
+  --blue:#3B82F6; --bl:#EFF6FF;
+  --amber:#F59E0B; --al:#FFFBEB;
+  --rs:0 2px 24px rgba(10,191,188,.09),0 1px 4px rgba(0,0,0,.05);
+  --rb:0 4px 18px rgba(10,191,188,.42);
+  --rx:22px; --rl:14px; --rm:10px;
+  --ease:cubic-bezier(.4,0,.2,1); --t:.22s;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden}
+
+/* ═══════════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════════ */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(224,231,240,.7);height:68px;padding:0 56px;display:flex;align-items:center;justify-content:space-between;transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 4px 24px rgba(10,191,188,.1)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo svg{width:40px;height:40px}
+.nav-wordmark{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;letter-spacing:-.3px;color:var(--navy)}
+.nav-wordmark em{font-style:normal;color:var(--teal)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;transition:color var(--t)}
+.nav-links a:hover{color:var(--navy)}
+.nav-cta{background:linear-gradient(135deg,var(--td),var(--teal));color:#fff;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;padding:10px 24px;border-radius:50px;box-shadow:0 3px 12px rgba(10,191,188,.35);transition:all var(--t) var(--ease)}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:var(--rb)}
+
+/* ═══════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════ */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 56px 80px;position:relative;overflow:hidden;background:var(--white)}
+
+/* animated grid bg */
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(10,191,188,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(10,191,188,.06) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%)}
+.hero::after{content:'';position:absolute;top:-200px;right:-200px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(10,191,188,.12) 0%,transparent 70%);pointer-events:none}
+
+.hero-inner{max-width:1100px;width:100%;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-visual{overflow:visible}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--tl);border:1px solid var(--tm);color:var(--td);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:50px;margin-bottom:24px}
+.hero-badge span{width:7px;height:7px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.4)}}
+
+.hero-title{font-family:'Syne',sans-serif;font-size:58px;font-weight:800;line-height:1.1;color:var(--navy);margin-bottom:20px;letter-spacing:-.02em}
+.hero-title .accent{color:var(--teal);position:relative;display:inline-block}
+.hero-title .accent::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--td),var(--teal));border-radius:2px}
+
+.hero-sub{font-size:17px;color:var(--muted);line-height:1.7;margin-bottom:36px;max-width:480px}
+
+.hero-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn-hero-primary{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--td),var(--teal));color:#fff;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;padding:16px 36px;border-radius:50px;box-shadow:var(--rb);transition:all var(--t) var(--ease);text-decoration:none}
+.btn-hero-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(10,191,188,.5)}
+.btn-hero-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--navy);border:2px solid var(--border);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;padding:14px 28px;border-radius:50px;transition:all var(--t) var(--ease);text-decoration:none}
+.btn-hero-ghost:hover{border-color:var(--teal);color:var(--teal)}
+
+.hero-proof{display:flex;align-items:center;gap:8px;margin-top:28px}
+.hero-avatars{display:flex}
+.hero-avatars span{width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:13px;margin-left:-8px;font-weight:700;color:#fff}
+.hero-avatars span:first-child{margin-left:0}
+.hero-proof-text{font-size:13px;color:var(--muted)}
+.hero-proof-text strong{color:var(--navy)}
+
+/* hero right: mock app card */
+.hero-visual{position:relative;padding:40px 24px 40px 40px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.mock-float{background:var(--white);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.1);padding:10px 14px;display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;color:var(--navy);border:1px solid rgba(224,231,240,.8);white-space:nowrap;animation:float 3s ease-in-out infinite;position:absolute;z-index:10}
+.mock-float.f1{top:16px;right:0;animation-delay:0s}
+.mock-float.f2{bottom:16px;left:0;animation-delay:1.2s}
+.mock-float .fdot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0}
+.mock-card{background:var(--white);border-radius:24px;box-shadow:0 20px 60px rgba(10,191,188,.15),0 4px 20px rgba(0,0,0,.08);border:1px solid rgba(224,231,240,.8);padding:26px 26px 22px;overflow:hidden;position:relative;pointer-events:none;user-select:none}
+.mock-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--td),var(--teal),#5EDDD9)}
+.mock-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.mock-steps{font-size:11px;font-weight:700;color:var(--teal);letter-spacing:.06em;text-transform:uppercase}
+.mock-pct{font-size:11px;color:var(--muted);font-weight:600}
+.mock-bar{height:5px;background:var(--border);border-radius:99px;margin-bottom:18px;overflow:hidden}
+.mock-bar-fill{height:100%;width:64%;background:linear-gradient(90deg,var(--td),var(--teal));border-radius:99px}
+.mock-icon-row{width:40px;height:40px;background:var(--tl);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:13px;color:var(--teal)}
+.mock-q{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px;line-height:1.3}
+.mock-hint{font-size:11.5px;color:var(--muted);margin-bottom:14px}
+.mock-options{display:flex;flex-direction:column;gap:7px}
+.mock-opt{display:flex;align-items:center;gap:9px;border:2px solid var(--border);border-radius:9px;padding:8px 12px;font-size:12.5px;font-weight:500;color:var(--navy)}
+.mock-opt.sel{border-color:var(--teal);background:var(--tl)}
+.mock-opt-dot{width:15px;height:15px;min-width:15px;border-radius:50%;border:2px solid var(--border);flex-shrink:0}
+.mock-opt.sel .mock-opt-dot{background:var(--teal);border-color:var(--teal)}
+
+/* ═══════════════════════════════════════════════
+   HOW IT WORKS
+═══════════════════════════════════════════════ */
+.how{background:var(--bg);padding:100px 56px}
+.section-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:12px;display:block}
+.section-title{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:var(--navy);line-height:1.2;margin-bottom:16px}
+.section-sub{font-size:16px;color:var(--muted);line-height:1.7;max-width:560px}
+.how-inner{max-width:1100px;margin:0 auto}
+.how-header{text-align:center;margin-bottom:64px}
+.how-header .section-sub{margin:0 auto}
+.steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;position:relative}
+.steps-row::before{content:'';position:absolute;top:36px;left:calc(16.67% + 16px);right:calc(16.67% + 16px);height:2px;background:linear-gradient(90deg,var(--teal),var(--td));opacity:.3;z-index:0}
+.step-card{background:var(--white);border-radius:var(--rx);padding:32px 28px;border:1px solid var(--border);position:relative;z-index:1;transition:all var(--t) var(--ease)}
+.step-card:hover{box-shadow:var(--rs);transform:translateY(-4px)}
+.step-num{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--td),var(--teal));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:20px;box-shadow:0 6px 18px rgba(10,191,188,.35)}
+.step-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.step-desc{font-size:14px;color:var(--muted);line-height:1.65}
+
+/* ═══════════════════════════════════════════════
+   WHAT YOU GET (report preview)
+═══════════════════════════════════════════════ */
+.what{padding:100px 56px;background:var(--white)}
+.what-inner{max-width:1100px;margin:0 auto}
+.what-header{margin-bottom:60px}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feat-card{border-radius:var(--rx);padding:32px 28px;border:1px solid var(--border);transition:all var(--t) var(--ease);position:relative;overflow:hidden}
+.feat-card:hover{transform:translateY(-4px);box-shadow:var(--rs)}
+.feat-card.c1{background:linear-gradient(135deg,#F0FAFA,#E0F8F8)}
+.feat-card.c2{background:linear-gradient(135deg,#F5F3FF,#EDE9FE)}
+.feat-card.c3{background:linear-gradient(135deg,#FFF7ED,#FED7AA20)}
+.feat-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px}
+.feat-icon.i1{background:var(--tl);color:var(--teal)}
+.feat-icon.i2{background:var(--pl);color:var(--purple)}
+.feat-icon.i3{background:var(--ol);color:var(--orange)}
+.feat-num{position:absolute;top:20px;right:24px;font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:rgba(10,191,188,.08);line-height:1}
+.feat-card.c2 .feat-num{color:rgba(139,92,246,.07)}
+.feat-card.c3 .feat-num{color:rgba(249,115,22,.07)}
+.feat-title{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.feat-desc{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:16px}
+.feat-items{list-style:none;display:flex;flex-direction:column;gap:7px}
+.feat-items li{font-size:13px;color:var(--text);display:flex;align-items:flex-start;gap:8px}
+.feat-items li::before{content:'→';color:var(--teal);font-weight:700;flex-shrink:0}
+.feat-card.c2 .feat-items li::before{color:var(--purple)}
+.feat-card.c3 .feat-items li::before{color:var(--orange)}
+
+/* ═══════════════════════════════════════════════
+   SOCIAL PROOF
+═══════════════════════════════════════════════ */
+.proof{background:var(--navy);padding:100px 56px;position:relative;overflow:hidden}
+.proof::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(10,191,188,.12) 0%,transparent 70%);pointer-events:none}
+.proof-inner{max-width:1100px;margin:0 auto}
+.proof .section-label{color:var(--teal)}
+.proof .section-title{color:#fff}
+.proof .section-sub{color:rgba(255,255,255,.5)}
+.proof-header{margin-bottom:56px}
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--rx);padding:28px;backdrop-filter:blur(10px);transition:all var(--t)}
+.tcard:hover{background:rgba(10,191,188,.08);border-color:rgba(10,191,188,.3);transform:translateY(-3px)}
+.tcard-quote{font-size:15px;color:rgba(255,255,255,.8);line-height:1.7;margin-bottom:20px;font-style:italic}
+.tcard-quote::before{content:'"';font-family:'Syne',sans-serif;font-size:36px;color:var(--teal);line-height:0;vertical-align:-14px;margin-right:3px}
+.tcard-author{display:flex;align-items:center;gap:12px}
+.tcard-avatar{width:38px;height:38px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0}
+.tcard-name{font-size:14px;font-weight:700;color:#fff}
+.tcard-role{font-size:12px;color:rgba(255,255,255,.4);margin-top:1px}
+.proof-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;padding-top:56px;border-top:1px solid rgba(255,255,255,.1)}
+.pstat{text-align:center}
+.pstat-val{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:var(--teal);display:block;margin-bottom:4px}
+.pstat-lbl{font-size:13px;color:rgba(255,255,255,.45)}
+
+/* ═══════════════════════════════════════════════
+   SURVEY SECTION
+═══════════════════════════════════════════════ */
+.survey-section{background:var(--bg);padding:100px 56px}
+.survey-section-inner{max-width:1100px;margin:0 auto}
+.survey-section-hdr{text-align:center;margin-bottom:56px}
+
+/* ── survey UI (same as before, scoped) ── */
+#surveyApp{display:none}
+#surveyApp.active{display:block}
+.sw{width:100%;max-width:760px;margin:0 auto}
+.pm{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.pl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.pp{font-size:12px;font-weight:600;color:var(--muted)}
+.pt{height:6px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.pf{height:100%;background:linear-gradient(90deg,var(--td),var(--teal));border-radius:99px;transition:width .55s var(--ease)}
+.dr2{display:flex;gap:5px;align-items:center;margin-bottom:32px;flex-wrap:wrap}
+.dot2{width:7px;height:7px;border-radius:99px;background:var(--border);transition:all .3s var(--ease)}
+.dot2.active{background:var(--teal);width:22px}
+.dot2.done{background:var(--tm)}
+.sc{background:var(--white);border-radius:var(--rx);box-shadow:var(--rs);border:1px solid rgba(224,231,240,.6);padding:50px 56px 42px;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--td),var(--teal),#5EDDD9)}
+.si{width:54px;height:54px;background:var(--tl);border-radius:15px;display:flex;align-items:center;justify-content:center;color:var(--teal);margin-bottom:22px}
+.si svg{width:28px;height:28px}
+.qt{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:6px}
+.qs{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.5}
+.qh{font-size:12.5px;color:var(--teal);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.ans{display:flex;flex-direction:column;gap:10px}
+.ac{display:flex;align-items:center;gap:14px;border:2px solid var(--border);border-radius:var(--rl);padding:13px 16px;cursor:pointer;transition:border-color var(--t) var(--ease),background var(--t) var(--ease),box-shadow var(--t) var(--ease),transform var(--t) var(--ease);user-select:none}
+.ac:hover{border-color:rgba(10,191,188,.4);background:rgba(10,191,188,.03);transform:translateY(-1px);box-shadow:0 3px 14px rgba(10,191,188,.1)}
+.ac.sel{border-color:var(--teal);background:var(--tl);box-shadow:0 0 0 4px rgba(10,191,188,.13)}
+.ai2{width:36px;height:36px;min-width:36px;background:var(--bg);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;transition:background var(--t)}
+.ac.sel .ai2{background:var(--tm)}
+.ab{flex:1}
+.al{font-size:14px;font-weight:600;color:var(--navy)}
+.ad{font-size:12px;color:var(--muted);margin-top:1px;line-height:1.4}
+.ar{width:20px;height:20px;min-width:20px;border-radius:50%;border:2px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;transition:all var(--t)}
+.ac.sel .ar{border-color:var(--teal);background:var(--teal)}
+.ar::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff;opacity:0;transform:scale(.3);transition:all var(--t)}
+.ac.sel .ar::after{opacity:1;transform:scale(1)}
+.ach{width:20px;height:20px;min-width:20px;border-radius:5px;border:2px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;transition:all var(--t)}
+.ac.sel .ach{border-color:var(--teal);background:var(--teal)}
+.akt{width:11px;height:8px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) scale(.3) translateY(-1px);opacity:0;transition:all var(--t)}
+.ac.sel .akt{opacity:1;transform:rotate(-45deg) scale(1) translateY(-1px)}
+.cr{display:flex;gap:10px;justify-content:space-between;margin-bottom:20px}
+.ce{flex:1;border:2px solid var(--border);border-radius:var(--rl);padding:18px 6px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;transition:all var(--t) var(--ease)}
+.ce:hover{border-color:rgba(10,191,188,.4);transform:translateY(-2px)}
+.ce.sel{border-color:var(--teal);background:var(--tl);box-shadow:0 0 0 4px rgba(10,191,188,.13)}
+.cf{font-size:34px}.cl{font-size:11.5px;font-weight:600;color:var(--navy)}.cs{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.35}
+.axn{margin-top:32px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.btn{border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;font-size:14.5px;border-radius:var(--rm);transition:all var(--t) var(--ease);display:inline-flex;align-items:center;gap:8px}
+.btn-b{background:transparent;color:var(--muted);padding:10px 20px;border:2px solid var(--border)}
+.btn-b:hover{border-color:var(--teal);color:var(--teal)}
+.btn-c{background:linear-gradient(135deg,var(--td),var(--teal));color:#fff;padding:12px 32px;box-shadow:var(--rb)}
+.btn-c:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 22px rgba(10,191,188,.48)}
+.btn-c:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* start survey CTA card */
+.survey-cta-card{background:var(--white);border-radius:var(--rx);box-shadow:var(--rs);border:1px solid rgba(224,231,240,.6);padding:52px 56px;text-align:center;max-width:760px;margin:0 auto;position:relative;overflow:hidden}
+.survey-cta-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--td),var(--teal),#5EDDD9)}
+.scta-icon{font-size:48px;margin-bottom:20px;display:block}
+.scta-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--navy);margin-bottom:10px}
+.scta-sub{font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto}
+.scta-stats{display:flex;justify-content:center;gap:40px;margin-top:28px;padding-top:24px;border-top:1px solid var(--border)}
+.scta-stat span:first-child{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--teal);display:block}
+.scta-stat span:last-child{font-size:11px;color:var(--muted)}
+
+/* ═══════════════════════════════════════════════
+   REPORT
+═══════════════════════════════════════════════ */
+#reportSection{display:none;background:var(--bg);padding:0 0 80px}
+#reportSection.active{display:block}
+.r-hero{background:linear-gradient(135deg,var(--n2),var(--navy));color:#fff;padding:52px 56px 48px;position:relative;overflow:hidden}
+.r-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(10,191,188,.15) 0%,transparent 70%);pointer-events:none}
+.r-wrap{max-width:900px;margin:0 auto;padding:0 24px}
+.r-arch{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.r-arch-badge{width:36px;height:36px;background:rgba(10,191,188,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--teal)}
+.r-arch-lbl{font-size:11px;color:rgba(255,255,255,.5);font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.r-arch-name{font-size:15px;font-weight:700;color:#fff}
+.r-quote{font-family:'Syne',sans-serif;font-size:22px;line-height:1.5;color:#fff;border-left:4px solid var(--teal);padding-left:22px;max-width:700px;position:relative;z-index:1}
+
+.r-sections{padding:40px 0 0}
+.r-sec{margin-bottom:36px}
+.r-sec-hdr{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.r-sec-num{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;flex-shrink:0}
+.r-sec-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--navy)}
+.r-block{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;margin-bottom:12px}
+.r-block-hdr{display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;user-select:none;transition:background var(--t)}
+.r-block-hdr:hover{background:var(--bg)}
+.r-block-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.r-block-label{font-size:15px;font-weight:700;color:var(--navy);flex:1}
+.r-chev{color:var(--muted);transition:transform .25s var(--ease)}
+.r-block.open .r-chev{transform:rotate(180deg)}
+.r-block-body{display:none;padding:0 20px 20px}
+.r-block.open .r-block-body{display:block}
+.plat-row{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.plat-row:last-child{border-bottom:none}
+.plat-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:var(--bg)}
+.plat-name{font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
+.plat-desc{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.03em}
+.b-ess{background:#DCFCE7;color:#166534}.b-rec{background:#FEF3C7;color:#92400E}
+.insight-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.insight-item{display:flex;gap:14px;align-items:flex-start}
+.insight-num{width:26px;height:26px;min-width:26px;background:var(--pl);color:var(--purple);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;margin-top:1px}
+.insight-text{font-size:14px;color:var(--text);line-height:1.6}
+.course-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}
+.course-row:last-child{border-bottom:none}
+.c-name{font-size:14px;font-weight:600;color:var(--navy)}
+.c-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.c-price{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:20px}
+.c-free{background:var(--gl);color:var(--green)}.c-paid{background:#F1F5F9;color:var(--navy)}
+.book-row{padding:12px 0;border-bottom:1px solid var(--border)}
+.book-row:last-child{border-bottom:none}
+.b-title{font-size:14px;font-weight:600;color:var(--navy)}
+.b-author{font-size:12px;color:var(--muted);margin:2px 0 4px}
+.b-why{font-size:12.5px;color:var(--text);line-height:1.5}
+.day-row{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--border)}
+.day-row:last-child{border-bottom:none}
+.day-icon{width:42px;height:42px;min-width:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.day-name{font-size:15px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:10px}
+.day-time{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px;font-weight:500}
+.day-task{font-size:13.5px;color:var(--text);line-height:1.55;margin-top:4px}
+.track-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.track-item{background:var(--bg);border:1px solid var(--border);border-radius:var(--rl);padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.track-iw{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+.track-item h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.track-item p{font-size:12.5px;color:var(--muted);line-height:1.55}
+.jobs-block{background:var(--navy);border-radius:var(--rl);padding:22px 24px;display:flex;gap:16px;align-items:flex-start;margin-top:12px}
+.jobs-icon{width:42px;height:42px;min-width:42px;background:var(--amber);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.jobs-text h4{font-size:15px;font-weight:700;color:#fff;display:flex;align-items:center;gap:10px}
+.prem{font-size:10px;font-weight:800;background:var(--amber);color:var(--navy);padding:2px 8px;border-radius:20px}
+.jobs-text p{font-size:13px;color:rgba(255,255,255,.5);margin-top:4px;line-height:1.5}
+.jobs-cos{margin-top:8px;font-size:13px;color:rgba(255,255,255,.65)}
+.jobs-cos strong{color:#fff}
+.jobs-cta2{margin-top:8px;font-size:12.5px;color:var(--teal);font-weight:600}
+.r-divider{height:1px;background:var(--border);margin:8px 0 24px}
+.r-footer{background:linear-gradient(135deg,var(--n2),var(--navy));border-radius:var(--rx);padding:40px 44px;margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.r-footer h3{font-family:'Syne',sans-serif;font-size:24px;color:#fff;margin-bottom:6px}
+.r-footer p{font-size:13.5px;color:rgba(255,255,255,.5)}
+.btn-launch{background:linear-gradient(135deg,var(--td),var(--teal));color:#fff;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;padding:14px 32px;border-radius:50px;box-shadow:var(--rb);transition:all var(--t) var(--ease);display:inline-flex;align-items:center;gap:8px}
+.btn-launch:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(10,191,188,.5)}
+.edit-link{margin-top:20px;text-align:center}
+.edit-link button{background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--muted);font-size:13px;display:inline-flex;align-items:center;gap:6px;transition:color var(--t)}
+.edit-link button:hover{color:var(--teal)}
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+footer{background:var(--navy);color:rgba(255,255,255,.45);padding:48px 56px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+footer .nav-logo{opacity:.8}
+footer .nav-wordmark{color:#fff}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:13px;color:rgba(255,255,255,.4);text-decoration:none;transition:color var(--t)}
+.footer-links a:hover{color:var(--teal)}
+.footer-copy{font-size:12px}
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{opacity:0;animation:fadeUp .6s var(--ease) forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:48px}.hero-visual{display:none}
+  .steps-row,.features-grid,.testimonials{grid-template-columns:1fr}
+  .steps-row::before{display:none}
+  .proof-stats{grid-template-columns:repeat(2,1fr)}
+  .track-grid{grid-template-columns:1fr}
+  nav{padding:0 24px}.hero,.how,.what,.proof,.survey-section{padding-left:24px;padding-right:24px}
+  .hero-title{font-size:40px}
+  .sc{padding:32px 24px 28px}
+  .r-hero{padding:36px 24px}
+  .cr{flex-wrap:wrap}.ce{min-width:calc(33% - 7px)}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════════════════════════ -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">
+    <svg viewBox="0 0 44 44" fill="none">
+      <rect width="44" height="44" rx="11" fill="#0ABFBC" opacity=".13"/>
+      <path d="M7 34L7 17L17 28L27 17L27 34" stroke="#0ABFBC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M27 34L34 11" stroke="#0D1B2A" stroke-width="3" stroke-linecap="round"/>
+      <path d="M29 16L34 11L38.5 17" stroke="#0D1B2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="nav-wordmark">MEN<em>TARA</em></span>
+  </a>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#what">What you get</a>
+    <a href="#survey-section">Free Assessment</a>
+  </div>
+  <button class="nav-cta" onclick="scrollToSurvey()">Start for free →</button>
+</nav>
+
+<!-- ══════════ HERO ═════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge fade-up d1"><span></span> AI-Powered Personal Branding</div>
+      <h1 class="hero-title fade-up d2">
+        Build a brand that<br>
+        <span class="accent">opens doors</span>
+      </h1>
+      <p class="hero-sub fade-up d3">Mentara analyzes your goals, field, and schedule — then builds a fully personalized visibility strategy in under 3 minutes.</p>
+      <div class="hero-actions fade-up d4">
+        <button class="btn-hero-primary" onclick="scrollToSurvey()">
+          Get my free strategy
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <a class="btn-hero-ghost" href="#what">See what you'll get</a>
+      </div>
+      <div class="hero-proof fade-up d4" style="animation-delay:.5s">
+        <div class="hero-avatars">
+          <span>A</span><span>J</span><span>M</span><span>S</span>
+        </div>
+        <div class="hero-proof-text"><strong>2,400+ professionals</strong> built their brand this week</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="mock-float f1">✅ <span>Report ready in 3 min</span></div>
+      <div class="mock-card" style="position:relative;z-index:1;max-width:380px;margin:0 auto">
+        <div class="mock-top"><span class="mock-steps">Step 7 of 11</span><span class="mock-pct">64%</span></div>
+        <div class="mock-bar"><div class="mock-bar-fill"></div></div>
+        <div class="mock-icon-row">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="mock-q">Which strengths describe you best?</div>
+        <div class="mock-hint">Pick up to 3 — these shape your brand voice</div>
+        <div class="mock-options">
+          <div class="mock-opt sel"><div class="mock-opt-dot"></div>🎨 Creative</div>
+          <div class="mock-opt sel"><div class="mock-opt-dot"></div>🛠️ Technical</div>
+          <div class="mock-opt"><div class="mock-opt-dot"></div>📢 Communicative</div>
+          <div class="mock-opt"><div class="mock-opt-dot"></div>🔬 Analytical</div>
+        </div>
+      </div>
+      <div class="mock-float f2"><div class="fdot"></div><span>LinkedIn · <strong>essential</strong></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HOW IT WORKS ═══════════════════ -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <div class="how-header reveal">
+      <span class="section-label">Simple process</span>
+      <h2 class="section-title">Three steps to your strategy</h2>
+      <p class="section-sub">No sign-up required. Answer 11 questions and walk away with a professional-grade personal brand strategy.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step-card reveal d1">
+        <div class="step-num">1</div>
+        <div class="step-title">Answer 11 questions</div>
+        <p class="step-desc">Tell us about your career stage, field, goals, comfort level, and schedule. Takes about 3 minutes. No fluff.</p>
+      </div>
+      <div class="step-card reveal d2">
+        <div class="step-num">2</div>
+        <div class="step-title">Get your strategy</div>
+        <p class="step-desc">Instantly receive your Brand Archetype, recommended platforms, content insights, courses, books, and a weekly action plan.</p>
+      </div>
+      <div class="step-card reveal d3">
+        <div class="step-num">3</div>
+        <div class="step-title">Track your progress</div>
+        <p class="step-desc">Mentara stays with you — tracking your visibility score, suggesting content ideas, and acting as your personal branding assistant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHAT YOU GET ══════════════════ -->
+<section class="what" id="what">
+  <div class="what-inner">
+    <div class="what-header reveal">
+      <span class="section-label">Your personalized report</span>
+      <h2 class="section-title">Everything in one place</h2>
+      <p class="section-sub">Your report is generated based on your unique answers — not a generic template.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card c1 reveal d1">
+        <div class="feat-num">1</div>
+        <div class="feat-icon i1">🌐</div>
+        <div class="feat-title">Visibility Strategy</div>
+        <p class="feat-desc">A complete roadmap of where and how to show up online — tailored to your field and goals.</p>
+        <ul class="feat-items">
+          <li>Recommended platforms with priority badges</li>
+          <li>Content format insights for your industry</li>
+          <li>Courses & books curated to your stage</li>
+          <li>Partner job application access</li>
+        </ul>
+      </div>
+      <div class="feat-card c2 reveal d2">
+        <div class="feat-num">2</div>
+        <div class="feat-icon i2">📋</div>
+        <div class="feat-title">Weekly Action Plan</div>
+        <p class="feat-desc">A day-by-day schedule built around the time you actually have — realistic, specific, and actionable.</p>
+        <ul class="feat-items">
+          <li>Daily tasks with exact time estimates</li>
+          <li>Adapted to 1–2h, 3–5h, or 5h+ weekly slots</li>
+          <li>Platform-specific micro-tasks</li>
+          <li>Progressive skill-building built in</li>
+        </ul>
+      </div>
+      <div class="feat-card c3 reveal d3">
+        <div class="feat-num">3</div>
+        <div class="feat-icon i3">📈</div>
+        <div class="feat-title">Progress Tracking</div>
+        <p class="feat-desc">Mentara keeps you accountable with tools that grow with you — not just a one-time report.</p>
+        <ul class="feat-items">
+          <li>Visibility Score that updates as you act</li>
+          <li>Weekly productivity tracking</li>
+          <li>Content ideas on demand</li>
+          <li>Your personal AI branding assistant</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SOCIAL PROOF ══════════════════ -->
+<section class="proof">
+  <div class="proof-inner">
+    <div class="proof-header reveal">
+      <span class="section-label">What they're saying</span>
+      <h2 class="section-title">Real results, real people</h2>
+      <p class="section-sub">From students to senior professionals — Mentara meets you where you are.</p>
+    </div>
+    <div class="testimonials">
+      <div class="tcard reveal d1">
+        <div class="tcard-quote">I had no idea where to start with personal branding. Mentara gave me a clear weekly plan that actually fits my schedule as an engineering student.</div>
+        <div class="tcard-author">
+          <div class="tcard-avatar">A</div>
+          <div><div class="tcard-name">Amira K.</div><div class="tcard-role">Computer Science Student, Madrid</div></div>
+        </div>
+      </div>
+      <div class="tcard reveal d2">
+        <div class="tcard-quote">The platform recommendations were spot-on. I hadn't thought about GitHub as a personal brand tool until Mentara highlighted it as essential for my field.</div>
+        <div class="tcard-author">
+          <div class="tcard-avatar">J</div>
+          <div><div class="tcard-name">Jonas M.</div><div class="tcard-role">Mid-Career Software Engineer</div></div>
+        </div>
+      </div>
+      <div class="tcard reveal d3">
+        <div class="tcard-quote">Within two weeks of following the action plan, I had my first recruiter reach out. The LinkedIn optimization advice alone was worth it.</div>
+        <div class="tcard-author">
+          <div class="tcard-avatar">S</div>
+          <div><div class="tcard-name">Sofia L.</div><div class="tcard-role">Marketing Professional, Barcelona</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="proof-stats reveal">
+      <div class="pstat"><span class="pstat-val">2,400+</span><span class="pstat-lbl">Strategies generated</span></div>
+      <div class="pstat"><span class="pstat-val">92%</span><span class="pstat-lbl">Feel more confident</span></div>
+      <div class="pstat"><span class="pstat-val">3 min</span><span class="pstat-lbl">Average completion time</span></div>
+      <div class="pstat"><span class="pstat-val">100%</span><span class="pstat-lbl">Personalized to you</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SURVEY SECTION ════════════════ -->
+<section class="survey-section" id="survey-section">
+  <div class="survey-section-inner">
+    <div class="survey-section-hdr reveal">
+      <span class="section-label">Free assessment</span>
+      <h2 class="section-title">Get your strategy now</h2>
+      <p class="section-sub" style="margin:0 auto;text-align:center">Answer 11 questions. Get your full personalized report — instantly, for free.</p>
+    </div>
+
+    <!-- CTA card shown before survey starts -->
+    <div id="surveyCTA" class="survey-cta-card reveal">
+      <span class="scta-icon">🚀</span>
+      <h3 class="scta-title">Ready to build your personal brand?</h3>
+      <p class="scta-sub">Your personalized strategy, action plan, and progress tools are 3 minutes away. No account needed.</p>
+      <button class="btn-hero-primary" style="margin:0 auto" onclick="startSurvey()">
+        Start the free assessment
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="scta-stats">
+        <div class="scta-stat"><span>100%</span><span>Personalized</span></div>
+        <div class="scta-stat"><span>11</span><span>Questions</span></div>
+        <div class="scta-stat"><span>3 min</span><span>To complete</span></div>
+        <div class="scta-stat"><span>Free</span><span>Always</span></div>
+      </div>
+    </div>
+
+    <!-- Survey UI -->
+    <div id="surveyApp">
+      <div class="sw">
+        <div class="pm"><span class="pl" id="pl">Step 1 of 11</span><span class="pp" id="pp">9%</span></div>
+        <div class="pt"><div class="pf" id="pf" style="width:9%"></div></div>
+        <div class="dr2" id="dr"></div>
+        <div class="sc" id="sc"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ REPORT ════════════════════════ -->
+<div id="reportSection">
+  <div class="r-hero" id="rHero"></div>
+  <div class="r-wrap">
+    <div class="r-sections" id="rSections"></div>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ════════════════════════ -->
+<footer>
+  <a class="nav-logo" href="#">
+    <svg viewBox="0 0 44 44" fill="none">
+      <rect width="44" height="44" rx="11" fill="#0ABFBC" opacity=".13"/>
+      <path d="M7 34L7 17L17 28L27 17L27 34" stroke="#0ABFBC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M27 34L34 11" stroke="#0D1B2A" stroke-width="3" stroke-linecap="round"/>
+      <path d="M29 16L34 11L38.5 17" stroke="#0D1B2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="nav-wordmark">MEN<em>TARA</em></span>
+  </a>
+  <div class="footer-links">
+    <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a>
+  </div>
+  <span class="footer-copy">© 2026 Mentara. All rights reserved.</span>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════════
+   SCROLL EFFECTS
+══════════════════════════════════════════════ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40);
+  document.querySelectorAll('.reveal').forEach(el=>{
+    if(el.getBoundingClientRect().top<window.innerHeight-80) el.classList.add('visible');
+  });
+});
+// trigger on load
+setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>{
+  if(el.getBoundingClientRect().top<window.innerHeight-80) el.classList.add('visible');
+}),100);
+
+function scrollToSurvey(){
+  document.getElementById('survey-section').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>document.getElementById('surveyCTA')&&document.getElementById('surveyCTA').querySelector('button').focus(),700);
+}
+
+/* ══════════════════════════════════════════════
+   ICONS
+══════════════════════════════════════════════ */
+const I={
+  chart:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+  work:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>`,
+  target:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
+  smile:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`,
+  clock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  monitor:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>`,
+  star:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  file:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+  gift:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>`,
+  eye:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+  lines:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="3" y2="18"/></svg>`,
+};
+
+/* ══════════════════════════════════════════════
+   STEPS DATA
+══════════════════════════════════════════════ */
+const STEPS=[
+  {id:'stage',icon:I.chart,multi:false,title:'What best describes your current career stage?',sub:'This helps us tailor advice to your situation.',
+   answers:[{e:'🎒',l:'Student',d:'Currently studying or recently graduated'},{e:'🌱',l:'Early Career',d:'0–3 years of experience'},{e:'📈',l:'Mid-Career',d:'3–10 years of experience'},{e:'🏆',l:'Senior Professional',d:'10+ years of experience'},{e:'🔄',l:'Career Changer',d:'Transitioning to a new field'}]},
+  {id:'field',icon:I.work,multi:false,title:'What is your field of work or study?',sub:'Select the one that fits you best.',
+   answers:[{e:'💻',l:'Technology & Engineering',d:'Software, IT, data, hardware'},{e:'📊',l:'Business & Finance',d:'Management, consulting, accounting'},{e:'📣',l:'Marketing & Communications',d:'Branding, PR, content, social media'},{e:'⚙️',l:'Operations & Logistics',d:'Supply chain, project management'},{e:'🎓',l:'Education & Research',d:'Teaching, academia, training'},{e:'⚖️',l:'Legal & Compliance',d:'Law, policy, governance'},{e:'🛍️',l:'Sales & Retail',d:'Sales, e-commerce, customer success'},{e:'🔢',l:'Data & Analytics',d:'Statistics, BI, AI/ML'},{e:'🧭',l:'Other / Still Exploring',d:"I don't see my field listed"}]},
+  {id:'goal',icon:I.target,multi:false,title:"What's your primary goal for building your personal brand?",sub:"We'll focus your strategy around this.",
+   answers:[{e:'🔍',l:'Land a New Job',d:'Stand out to recruiters and hiring managers'},{e:'💡',l:'Thought Leadership',d:'Become known as an expert in my field'},{e:'🌐',l:'Expand My Network',d:'Connect with more professionals'},{e:'📈',l:'Career Advancement',d:'Get promoted or take on bigger roles'},{e:'💼',l:'Build a Side Business',d:'Attract clients or customers'}]},
+  {id:'comfort',icon:I.smile,multi:false,type:'comfort',title:'How comfortable are you with self-promotion?',sub:"Be honest — there's no wrong answer.",
+   answers:[{face:'😬',l:'Uncomfortable',s:'I avoid it completely'},{face:'😐',l:'A bit nervous',s:'I try but feel uneasy'},{face:'😊',l:'Neutral',s:"I'm okay in the right context"},{face:'😃',l:'Comfortable',s:'I do it regularly'},{face:'🤩',l:'Love it!',s:'I actively promote myself'}]},
+  {id:'time',icon:I.clock,multi:false,title:'How much time can you realistically dedicate to personal branding each week?',sub:"Be honest — we'll build a strategy that works.",
+   answers:[{e:'⚡',l:'1–2 hours',d:'Quick wins and efficient strategies'},{e:'⏳',l:'3–5 hours',d:'Balanced approach with room to grow'},{e:'🔥',l:'5+ hours',d:'Ready to invest and accelerate'}]},
+  {id:'platforms',icon:I.monitor,multi:true,hint:'Select all that apply',title:'Which platforms do you currently use for career visibility?',sub:'Select all that apply — even if you use them only occasionally.',
+   answers:[{e:'💼',l:'LinkedIn',d:'Professional networking'},{e:'🐦',l:'Twitter / X',d:'Industry conversations'},{e:'📸',l:'Instagram',d:'Visual personal brand'},{e:'▶️',l:'YouTube',d:'Video content'},{e:'✍️',l:'Blog / Newsletter',d:'Written content & thought leadership'},{e:'🌐',l:'Portfolio Website',d:'Showcasing your work online'},{e:'🚀',l:'None yet',d:"I'm starting from scratch"}]},
+  {id:'strengths',icon:I.star,multi:true,hint:'Select up to 3',max:3,title:'Which strengths describe you best?',sub:'Pick up to 3 — these will shape your brand voice.',
+   answers:[{e:'🎨',l:'Creative',d:'Think outside the box and love new ideas'},{e:'🔬',l:'Analytical',d:'Love data, logic, and problem-solving'},{e:'🤝',l:'Empathetic',d:'Understand people and build trust easily'},{e:'📢',l:'Communicative',d:'Express ideas clearly and persuasively'},{e:'⭐',l:'Leader',d:'Inspire and motivate others'},{e:'🛠️',l:'Technical',d:'Build, code, or work with systems'}]},
+  {id:'assets',icon:I.file,multi:true,hint:'Select all that apply',title:'Which of the following do you currently have?',sub:'Select all that apply.',
+   answers:[{e:'📄',l:'Updated CV / Résumé',d:'Less than 6 months old'},{e:'💼',l:'LinkedIn Profile',d:'Active and filled out'},{e:'🌐',l:'Portfolio or Website',d:'Showcasing your work'},{e:'❌',l:'None of the above',d:'Starting fresh — no worries!'}]},
+  {id:'features',icon:I.gift,multi:true,hint:'Select all that apply',title:'Would you be interested in any of the following?',sub:'Select everything that sounds useful to you.',
+   answers:[{e:'🔍',l:'Personalized Job Matching',d:'Get matched to roles that fit your profile'},{e:'📚',l:'Skill-Building Mini Courses',d:'Short, focused lessons to level up'},{e:'📋',l:'CV Prioritization for Companies',d:'Get your CV seen by the right people'},{e:'📈',l:'Career Visibility Growth',d:'Tools to grow your presence online'},{e:'🤝',l:'Mentorship Connections',d:'Connect with experienced professionals'}]},
+  {id:'vision',icon:I.eye,multi:false,title:'Which statement resonates with you most?',sub:"There's no right answer — this shapes your strategy.",
+   answers:[{e:'🥷',l:'I want to grow quietly but strategically',d:'Behind-the-scenes moves that compound over time'},{e:'📣',l:'I want to grow visibly and boldly',d:'Building a recognizable presence and voice'},{e:'🧭',l:"I'm not sure yet",d:"I'm still figuring out my style"}]},
+  {id:'content',icon:I.lines,multi:true,hint:'Select all that apply',title:'What types of content are you comfortable creating?',sub:'Select all that apply.',
+   answers:[{e:'✍️',l:'Written Posts',d:'Articles, updates, comments'},{e:'🎥',l:'Video Content',d:'Short clips or longer videos'},{e:'🎙️',l:'Audio / Podcasts',d:'Speaking and conversations'},{e:'🖼️',l:'Visual Content',d:'Images, infographics, carousels'},{e:'💬',l:'Engaging with Others',d:'Comments, shares, discussions'}]},
+];
+const TOTAL=STEPS.length;
+let cur=0,A={};
+
+/* ══════════════════════════════════════════════
+   SURVEY
+══════════════════════════════════════════════ */
+function startSurvey(){
+  document.getElementById('surveyCTA').style.display='none';
+  document.getElementById('surveyApp').classList.add('active');
+  render();
+}
+
+function render(dir='fwd'){
+  const step=STEPS[cur];
+  const pct=Math.round(((cur+1)/TOTAL)*100);
+  document.getElementById('pl').textContent=`Step ${cur+1} of ${TOTAL}`;
+  document.getElementById('pp').textContent=pct+'%';
+  document.getElementById('pf').style.width=pct+'%';
+  const dr=document.getElementById('dr');
+  dr.innerHTML='';
+  for(let i=0;i<TOTAL;i++){const d=document.createElement('span');d.className='dot2'+(i===cur?' active':i<cur?' done':'');dr.appendChild(d)}
+  const sc=document.getElementById('sc');
+  sc.style.transition='opacity .15s,transform .15s';sc.style.opacity='0';sc.style.transform=dir==='fwd'?'translateX(-12px)':'translateX(12px)';
+  setTimeout(()=>{
+    sc.innerHTML=buildStep(step);sc.style.transition='none';sc.style.opacity='0';sc.style.transform=dir==='fwd'?'translateX(16px)':'translateX(-16px)';
+    sc.offsetHeight;sc.style.transition='opacity .3s cubic-bezier(.4,0,.2,1),transform .3s cubic-bezier(.4,0,.2,1)';sc.style.opacity='1';sc.style.transform='translateX(0)';
+    bind(step);
+  },155);
+}
+
+function buildStep(step){
+  const isC=step.type==='comfort';
+  const sel=A[step.id]||(step.multi?[]:null);
+  const has=step.multi?(sel.length>0):!!sel;
+  let body='';
+  if(isC){
+    body=`<div class="cr">`;
+    step.answers.forEach(a=>{const on=sel===a.l;body+=`<div class="ce${on?' sel':''}" data-val="${x(a.l)}"><div class="cf">${a.face}</div><div class="cl">${a.l}</div><div class="cs">${a.s}</div></div>`;});
+    body+=`</div>`;
+  } else {
+    body=`<div class="ans">`;
+    step.answers.forEach(a=>{
+      const on=step.multi?sel.includes(a.l):sel===a.l;
+      const ctrl=step.multi?`<div class="ach"><div class="akt"></div></div>`:`<div class="ar"></div>`;
+      body+=`<div class="ac${on?' sel':''}" data-val="${x(a.l)}"><div class="ai2">${a.e}</div><div class="ab"><div class="al">${a.l}</div>${a.d?`<div class="ad">${a.d}</div>`:''}</div>${ctrl}</div>`;
+    });
+    body+=`</div>`;
+  }
+  const hh=step.hint?`<div class="qh"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>${step.hint}${step.max?` (max ${step.max})`:''}</div>`:'';
+  return `<div class="si">${step.icon}</div><h2 class="qt">${step.title}</h2><p class="qs">${step.sub}</p>${hh}${body}
+  <div class="axn">
+    <button class="btn btn-b" id="btnB" ${cur===0?'style="visibility:hidden"':''}><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back</button>
+    <button class="btn btn-c" id="btnC" ${has?'':'disabled'}>${cur===TOTAL-1?'See my full report':'Continue'}<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+  </div>`;
+}
+
+function bind(step){
+  const C=document.getElementById('btnC'),B=document.getElementById('btnB');
+  document.querySelectorAll('.ac,.ce').forEach(el=>{
+    el.addEventListener('click',()=>{
+      const val=el.dataset.val;
+      if(step.multi){
+        let arr=[...(A[step.id]||[])];const i=arr.indexOf(val);
+        if(i>-1){arr.splice(i,1)}else{if(step.max&&arr.length>=step.max)return;arr.push(val)}
+        A[step.id]=arr;document.querySelectorAll('.ac,.ce').forEach(c=>c.classList.toggle('sel',arr.includes(c.dataset.val)));
+        if(C)C.disabled=arr.length===0;
+      } else {
+        A[step.id]=val;document.querySelectorAll('.ac,.ce').forEach(c=>c.classList.toggle('sel',c.dataset.val===val));if(C)C.disabled=false;
+      }
+    });
+  });
+  if(C)C.addEventListener('click',()=>{if(cur<TOTAL-1){cur++;render('fwd')}else{buildReport()}});
+  if(B)B.addEventListener('click',()=>{if(cur>0){cur--;render('back')}});
+}
+
+/* ══════════════════════════════════════════════
+   REPORT ENGINE
+══════════════════════════════════════════════ */
+function buildReport(){
+  document.getElementById('surveyApp').style.display='none';
+  const rs=document.getElementById('reportSection');
+  rs.classList.add('active');
+  rs.scrollIntoView({behavior:'smooth'});
+
+  const field=A.field||'Technology & Engineering';
+  const goal=A.goal||'Land a New Job';
+  const time=A.time||'3–5 hours';
+
+  const archMap={'Land a New Job':['The Opportunist','You\'re positioned to stand out in a competitive market. Your willingness to build visibility will unlock doors others miss.'],'Thought Leadership':['The Expert','You have the knowledge — now it\'s time to make it visible. Your insights deserve an audience.'],'Expand My Network':['The Connector','Connections compound. Your strength lies in building authentic relationships that open unexpected doors.'],'Career Advancement':['The Climber','You\'re ready to level up. Strategic visibility will help decision-makers see your full potential.'],'Build a Side Business':['The Builder','Your expertise is a product waiting to be launched. Building a brand is your unfair advantage.']};
+  const [archName,archQuote]=archMap[goal]||['The Strategist','You\'re building something meaningful. Let\'s make sure the right people notice.'];
+
+  const platDB={'Technology & Engineering':[{icon:'💼',name:'LinkedIn',tag:'essential',desc:'Share project breakdowns, tech learnings, and engineering insights to build your professional presence.'},{icon:'🐙',name:'GitHub',tag:'essential',desc:'Maintain an active profile with well-documented repositories that showcase your code quality.'},{icon:'🐦',name:'Twitter / X',tag:'recommended',desc:'Engage in tech conversations, share learnings from courses, and follow industry leaders.'}],'Business & Finance':[{icon:'💼',name:'LinkedIn',tag:'essential',desc:'Share business insights, case studies, and professional milestones to attract the right audience.'},{icon:'✍️',name:'Newsletter / Blog',tag:'recommended',desc:'Publish analysis and opinion pieces that establish your financial or strategic expertise.'}],'Marketing & Communications':[{icon:'💼',name:'LinkedIn',tag:'essential',desc:'Share campaign wins, creative work, and marketing insights with your professional community.'},{icon:'📸',name:'Instagram',tag:'recommended',desc:'Showcase visual projects, branding work, and your creative process.'},{icon:'🐦',name:'Twitter / X',tag:'recommended',desc:'Engage in real-time marketing conversations and stay top-of-mind in your niche.'}]};
+  const recPlats=(platDB[field]||platDB['Technology & Engineering']);
+
+  const insightDB={'Technology & Engineering':['Short-form technical threads (e.g., "Today I learned...") perform 3× better than long articles on LinkedIn for early-career engineers.','Showing your process — drafts, failures, and iterations — builds trust and engagement in engineering communities.','GitHub activity is often the first thing recruiters in tech check after your CV.','Video walkthroughs of personal projects on YouTube or LinkedIn are rising fast in the engineering space.'],'Business & Finance':['Opinion pieces on market trends consistently generate 4× more engagement than generic career updates.','LinkedIn newsletters have a 35% higher open rate than email for business content.','Case studies and "what I learned from X" posts perform best for finance and consulting professionals.','Sharing frameworks and models you use daily positions you as a practitioner, not just a theorist.'],'Marketing & Communications':['Behind-the-scenes content showing your creative process outperforms polished final results.','Campaign teardowns — even of other brands — demonstrate strategic thinking and attract attention.','Carousels on LinkedIn get 3× more reach than single-image posts in the marketing niche.','Short video commentary on recent brand moves shows you\'re plugged into the industry conversation.']};
+  const insights=insightDB[field]||insightDB['Technology & Engineering'];
+
+  const courseDB={'Technology & Engineering':[{name:'The Complete SQL Bootcamp',meta:'Udemy · 9 hours',price:'~€15',free:false},{name:'Machine Learning Specialization',meta:'Coursera · 3 months',price:'€49/mo',free:false},{name:'CS50: Introduction to Computer Science',meta:'edX · 11 weeks',price:'Free',free:true}],'Business & Finance':[{name:'Financial Markets',meta:'Yale / Coursera · 7 weeks',price:'Free',free:true},{name:'Business Foundations Specialization',meta:'Wharton / Coursera · 5 months',price:'€49/mo',free:false},{name:'Excel Skills for Business',meta:'Macquarie / Coursera · 6 weeks',price:'Free',free:true}],'Marketing & Communications':[{name:'Google Digital Marketing Certificate',meta:'Google / Coursera · 6 months',price:'Free',free:true},{name:'Social Media Marketing Specialization',meta:'Northwestern / Coursera · 5 months',price:'€49/mo',free:false},{name:'Copywriting Secrets',meta:'Udemy · 8 hours',price:'~€15',free:false}]};
+  const courses=courseDB[field]||courseDB['Technology & Engineering'];
+
+  const bookDB={'Technology & Engineering':[{title:'"The Pragmatic Programmer"',author:'David Thomas & Andrew Hunt',why:'A must-read for engineers — teaches you to think like a senior developer from day one.'},{title:'"Designing Your Life"',author:'Bill Burnett & Dave Evans',why:'Helps map your career vision and avoid the paralysis of too many engineering paths.'},{title:'"Show Your Work"',author:'Austin Kleon',why:'A short, powerful manifesto on sharing your creative and technical process publicly.'}],'Business & Finance':[{title:'"Good to Great"',author:'Jim Collins',why:'Essential reading for understanding what separates exceptional businesses from average ones.'},{title:'"The Lean Startup"',author:'Eric Ries',why:'Apply the test-and-iterate mindset to your personal career brand.'}],'Marketing & Communications':[{title:'"This Is Marketing"',author:'Seth Godin',why:'Reframes marketing as service — the most important mindset shift for personal branding.'},{title:'"Contagious"',author:'Jonah Berger',why:'Reveals the science of why things spread — directly applicable to content strategy.'}]};
+  const books=bookDB[field]||bookDB['Technology & Engineering'];
+
+  const planDB={'Technology & Engineering':{'1–2 hours':[{day:'Monday',time:'20 min',task:'Update your LinkedIn headline to clearly reflect your engineering focus and career goal.',color:'#0ABFBC'},{day:'Wednesday',time:'20 min',task:'Write a short LinkedIn post about something you learned or built this week.',color:'#8B5CF6'},{day:'Friday',time:'20 min',task:'Improve one GitHub README to make it recruiter-friendly.',color:'#F97316'}],'3–5 hours':[{day:'Monday',time:'30 min',task:'Update your LinkedIn headline and summary to reflect your engineering focus and career goal.',color:'#0ABFBC'},{day:'Tuesday',time:'45 min',task:'Push a small personal project or improvement to GitHub with a clear README.',color:'#3B82F6'},{day:'Wednesday',time:'20 min',task:'Write a short LinkedIn post about something you learned this week.',color:'#8B5CF6'},{day:'Friday',time:'30 min',task:'Spend time on Coursera or edX — complete one module of your chosen course.',color:'#F97316'},{day:'Weekend',time:'1 hour',task:'Engage with 5 engineering professionals on LinkedIn — comment thoughtfully on their posts.',color:'#EF4444'}],'5+ hours':[{day:'Monday',time:'45 min',task:'Deep dive: rewrite your full LinkedIn profile with optimized keywords for your target roles.',color:'#0ABFBC'},{day:'Tuesday',time:'1 hour',task:'Build or document a personal project on GitHub with a polished README and demo link.',color:'#3B82F6'},{day:'Wednesday',time:'30 min',task:'Write and publish a LinkedIn article or carousel about a technical topic you know well.',color:'#8B5CF6'},{day:'Thursday',time:'30 min',task:'Record a short video walkthrough of a project for LinkedIn or YouTube.',color:'#10B981'},{day:'Friday',time:'1 hour',task:'Complete a full module of your chosen Coursera or edX course.',color:'#F97316'},{day:'Weekend',time:'1 hour',task:'Engage deeply with 10 engineers and recruiters on LinkedIn — start real conversations.',color:'#EF4444'}]}};
+  const plan=(planDB['Technology & Engineering'][time])||planDB['Technology & Engineering']['3–5 hours'];
+
+  document.getElementById('rHero').innerHTML=`
+    <div class="r-wrap">
+      <div class="r-arch">
+        <div class="r-arch-badge"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div><div class="r-arch-lbl">Your Brand Archetype</div><div class="r-arch-name">${archName}</div></div>
+      </div>
+      <div class="r-quote">${archQuote}</div>
+    </div>`;
+
+  const platRows=recPlats.map(p=>`<div class="plat-row"><div class="plat-icon">${p.icon}</div><div><div class="plat-name">${p.name}<span class="badge b-${p.tag.slice(0,3)}">${p.tag}</span></div><div class="plat-desc">${p.desc}</div></div></div>`).join('');
+  const insightItems=insights.map((t,i)=>`<li class="insight-item"><div class="insight-num">${i+1}</div><div class="insight-text">${t}</div></li>`).join('');
+  const courseRows=courses.map(c=>`<div class="course-row"><div><div class="c-name">${c.name}</div><div class="c-meta">${c.meta}</div></div><span class="c-price ${c.free?'c-free':'c-paid'}">${c.price}</span></div>`).join('');
+  const bookRows=books.map(b=>`<div class="book-row"><div class="b-title">${b.title}</div><div class="b-author">${b.author}</div><div class="b-why">${b.why}</div></div>`).join('');
+  const dayRows=plan.map(d=>`<div class="day-row"><div class="day-icon" style="background:${d.color}20">📅</div><div><div class="day-name">${d.day}<span class="day-time"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${d.time}</span></div><div class="day-task">${d.task}</div></div></div>`).join('');
+
+  document.getElementById('rSections').innerHTML=`
+  <div class="r-sec">
+    <div class="r-sec-hdr"><div class="r-sec-num" style="background:var(--green)">1</div><h2 class="r-sec-title">Visibility Strategy</h2></div>
+    <div class="r-block open"><div class="r-block-hdr" onclick="tog(this)"><div class="r-block-icon" style="background:#EFF6FF;color:#3B82F6">🌐</div><span class="r-block-label">Recommended Platforms</span><svg class="r-chev" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div><div class="r-block-body">${platRows}</div></div>
+    <div class="r-block"><div class="r-block-hdr" onclick="tog(this)"><div class="r-block-icon" style="background:var(--pl);color:var(--purple)">📄</div><span class="r-block-label">Content Format Insights</span><svg class="r-chev" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div><div class="r-block-body"><ul class="insight-list">${insightItems}</ul></div></div>
+    <div class="r-block"><div class="r-block-hdr" onclick="tog(this)"><div class="r-block-icon" style="background:var(--ol);color:var(--orange)">▶️</div><span class="r-block-label">Recommended Courses & Learning</span><svg class="r-chev" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div><div class="r-block-body">${courseRows}</div></div>
+    <div class="r-block"><div class="r-block-hdr" onclick="tog(this)"><div class="r-block-icon" style="background:var(--gl);color:var(--green)">📗</div><span class="r-block-label">Books for Your Journey</span><svg class="r-chev" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div><div class="r-block-body">${bookRows}</div></div>
+    <div class="jobs-block"><div class="jobs-icon">🔒</div><div class="jobs-text"><h4>Ongoing Open Job Applications <span class="prem">PREMIUM</span></h4><p>Our partner companies prioritize Mentara subscribers when hiring.</p><div class="jobs-cos">Partners: <strong>Hays España, Michael Page, Manfred, Shakers</strong> and <strong>Outvío</strong></div><div class="jobs-cta2">→ Get priority access — your CV at the top of partner recruiters' lists</div></div></div>
+  </div>
+  <div class="r-divider"></div>
+  <div class="r-sec">
+    <div class="r-sec-hdr"><div class="r-sec-num" style="background:var(--blue)">2</div><h2 class="r-sec-title">Action Plan</h2></div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:6px;line-height:1.6">Based on your visibility strategy, here's a suggested weekly schedule tailored to the time you can realistically invest.</p>
+    <p style="font-size:12.5px;color:var(--teal);font-weight:600;margin-bottom:24px">● These are examples — your actual plan will be generated based on your profile</p>
+    <div class="r-block open"><div class="r-block-hdr" onclick="tog(this)"><div class="r-block-icon" style="background:var(--tl);color:var(--teal)">📋</div><span class="r-block-label">Your Weekly Schedule (${time})</span><svg class="r-chev" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div><div class="r-block-body">${dayRows}</div></div>
+  </div>
+  <div class="r-divider"></div>
+  <div class="r-sec">
+    <div class="r-sec-hdr"><div class="r-sec-num" style="background:var(--purple)">3</div><h2 class="r-sec-title">Keeping Track of Progress</h2></div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:28px;line-height:1.6">Mentara accompanies you throughout your entire journey — not just at the start. Here's how we keep you moving forward.</p>
+    <div class="track-grid">
+      <div class="track-item"><div class="track-iw" style="background:var(--al)">💡</div><div><h4>Content Ideas on Demand</h4><p>Whenever you need inspiration, Mentara suggests post ideas, hooks, and formats tailored to your voice and industry.</p></div></div>
+      <div class="track-item"><div class="track-iw" style="background:var(--tl)">📈</div><div><h4>Productivity Tracking</h4><p>We track what you accomplish each week — posts published, applications sent, courses completed — so you always see your progress.</p></div></div>
+      <div class="track-item"><div class="track-iw" style="background:var(--bl)">📊</div><div><h4>Visibility Score</h4><p>Your personal branding score evolves as you act. Watch it grow and know exactly what moves the needle.</p></div></div>
+      <div class="track-item"><div class="track-iw" style="background:var(--pl)">💬</div><div><h4>Your Personal Assistant</h4><p>Ask anything — from how to write a LinkedIn post to how to negotiate salary. Mentara is with you at every step.</p></div></div>
+    </div>
+  </div>
+  <div class="r-footer">
+    <div><h3>Ready to launch your brand?</h3><p>Your personalized strategy is waiting. Start building today — it's free.</p></div>
+    <button class="btn-launch" onclick="launchCTA(this)">🚀 &nbsp;Start with Mentara</button>
+  </div>
+  <div class="edit-link"><button onclick="resetSurvey()"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Retake the assessment</button></div>`;
+}
+
+function tog(hdr){hdr.closest('.r-block').classList.toggle('open')}
+function launchCTA(btn){btn.textContent='✓ Redirecting…';btn.style.background='linear-gradient(135deg,#089A97,#0ABFBC)';setTimeout(()=>{btn.innerHTML='🚀 &nbsp;Start with Mentara';btn.style.background=''},2500)}
+function resetSurvey(){cur=0;A={};document.getElementById('reportSection').classList.remove('active');document.getElementById('surveyApp').style.display='';document.getElementById('surveyApp').classList.add('active');document.getElementById('survey-section').scrollIntoView({behavior:'smooth'});render()}
+function x(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+</script>
+</body>
+</html>
